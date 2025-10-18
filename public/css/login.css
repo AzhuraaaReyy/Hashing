@@ -1,0 +1,362 @@
+* {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Animasi Fade-in untuk seluruh konten */
+.content {
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    gap: 30px;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards;
+}
+
+/* Bagian kiri (article) */
+article {
+    width: 50%;
+    height: 100%;
+    background-image: url("../images/desktop-wallpaper-cyber-skull-black-cyber.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: brightness(90%);
+    transition: filter 0.5s ease;
+}
+
+article:hover {
+    filter: brightness(110%);
+}
+
+/* Text di sisi kanan (article) */
+article .right {
+    animation: slideDown 1.2s ease-out;
+}
+
+article .right h1 {
+    color: white;
+    margin-left: 50px;
+    margin-top: 130px;
+    font-size: 42px;
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+
+article .right h1:hover {
+    transform: scale(1.05);
+    color: #555;
+}
+
+article .right p {
+    color: white;
+    margin-left: 50px;
+    width: 55%;
+    margin-top: 70px;
+    line-height: 1.6;
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+
+article .right p:hover {
+    color: #555;
+    transform: scale(1.05);
+}
+
+/* Bagian kanan (aside) */
+aside {
+    width: 50%;
+    height: 100%;
+    animation: slideUp 1.2s ease-out;
+    background-color: white;
+}
+
+/* Judul kiri */
+aside .left h2 {
+    margin-top: 100px;
+    color: black;
+    font-size: 42px;
+    margin-bottom: 80px;
+    margin-left: 150px;
+    position: relative;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+/* Paragraf form kiri */
+aside .left p {
+    color: black;
+    justify-content: right;
+    font-size: medium;
+    text-align: center;
+    margin-bottom: 30px;
+    border: 1px solid black;
+    border-radius: 100px;
+    padding: 10px;
+    width: 50%;
+    margin-left: 170px;
+    transition: transform 0.4s ease, background-color 0.4s ease;
+}
+
+aside .left a {
+    text-decoration: none;
+}
+aside .left p:hover {
+    background-color: black;
+    transform: scale(1.05);
+    color: white;
+}
+
+/* Header dan footer */
+aside .header {
+    text-align: right;
+    color: gray;
+    margin-right: 20px;
+}
+
+aside .header span a {
+    color: gray;
+    transition: background-color 0.4s ease, transform 0.3s ease;
+    font-weight: bold;
+}
+
+aside .header span :hover {
+    color: black;
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 20px;
+    margin-left: 170px;
+}
+
+/* Form Input */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    color: black;
+    text-align: left;
+    margin-left: 170px;
+}
+
+.input-group input {
+    width: 50%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    align-items: center;
+    margin-left: 170px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: black;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+/* Tombol */
+button {
+    background-color: gray;
+    color: white;
+    padding: 10px 0;
+    width: 20%;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin-left: 170px;
+    margin-top: 10px;
+    height: 50px;
+    transition: background-color 0.4s ease, transform 0.3s ease;
+}
+
+button:hover {
+    background-color: black;
+    border: 1px solid black;
+
+    transform: scale(1.05);
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 0.8s;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid black;
+}
+
+.divider:not(:empty)::before {
+    margin-right: 10px;
+}
+
+.divider:not(:empty)::after {
+    margin-left: 10px;
+}
+
+.divider span {
+    font-weight: bold;
+    color: black;
+}
+
+.pass {
+    color: gray;
+    text-align: right;
+    margin-right: 170px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 1s;
+}
+
+.pass span a {
+    color: gray;
+}
+.pass :hover {
+    color: black;
+}
+
+footer {
+    color: gray;
+}
+footer span a {
+    color: gray;
+    transition: background-color 0.4s ease, transform 0.3s ease;
+    font-weight: bold;
+}
+
+footer span :hover {
+    color: black;
+    transform: scale(1.05);
+}
+
+/* Popup Overlay */
+.popup {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Kotak isi popup */
+.popup-content {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 320px;
+    animation: scaleUp 0.3s ease;
+}
+
+/* Judul dan daftar error */
+.popup-content h3 {
+    color: #b71c1c;
+    margin-bottom: 10px;
+}
+
+.popup-content ul {
+    text-align: left;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.popup-content li {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+/* Tombol Tutup */
+.popup-content button {
+    background-color: #b71c1c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 30%;
+}
+
+.popup-content button:hover {
+    background-color: #8b0000;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 🔥 ANIMATIONS 🔥 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
